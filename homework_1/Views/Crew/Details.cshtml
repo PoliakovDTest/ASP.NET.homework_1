@@ -1,0 +1,7 @@
+﻿@model homework_1.Models.Astronaut
+
+<h2>@Model.Name</h2>
+<p><strong>Специализации:</strong> @string.Join(", ", Model.Specializations)</p>
+<p><strong>Биография:</strong> @Model.Bio</p>
+
+<a asp-action="List">← Назад к списку</a>

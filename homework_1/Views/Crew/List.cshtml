@@ -1,0 +1,13 @@
+﻿@model List<Astronaut>
+<h2>Список членов экипажа</h2>
+
+<ul>
+    @foreach (var astro in Model)
+    {
+        <li>
+            <a asp-action="Details" asp-route-name="@astro.Name">@astro.Name</a> — @string.Join(", ", astro.Specializations)
+        </li>
+    }
+</ul>
+
+<a asp-action="Index" asp-controller="Home">На главную</a>

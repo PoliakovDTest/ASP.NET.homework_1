@@ -1,0 +1,76 @@
+﻿@page
+@model homework_1.Pages.MissionSignUpModel
+@{
+    ViewData["Title"] = "Запись на миссию";
+}
+
+<h2>Запись на космическую миссию</h2>
+
+
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div>
+        <label>Имя</label>
+        <input name="Data.FirstName" class="form-control" value="@Model.Data.FirstName" />
+    </div>
+
+    <div>
+        <label>Фамилия</label>
+        <input name="Data.LastName" class="form-control" value="@Model.Data.LastName" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input name="Data.Email" type="email" class="form-control" value="@Model.Data.Email" />
+    </div>
+
+    <div>
+        <label>Желаемая роль</label>
+        <select name="Data.PreferableSpec" class="form-control">
+            <option value="">-- Выберите --</option>
+            <option value="Pilot" selected="@(Model.Data.PreferableSpec == "Pilot")">Пилот</option>
+            <option value="Scientist" selected="@(Model.Data.PreferableSpec == "Scientist")">Учёный</option>
+            <option value="Engineer" selected="@(Model.Data.PreferableSpec == "Engineer")">Инженер</option>
+        </select>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Подать заявку</button>
+</form>
+
+
+
+
+@if (Model.HasSubmitted)
+{
+    <div style="border: 2px solid green; padding: 15px; margin-bottom: 20px; border-radius: 8px; background-color: #f0fff0;">
+        <h3>✅ Заявка успешно отправлена!</h3>
+        <p><strong>Имя:</strong> @Model.LastSubmitted?.FirstName</p>
+        <p><strong>Фамилия:</strong> @Model.LastSubmitted?.LastName</p>
+        <p><strong>Email:</strong> @Model.LastSubmitted?.Email</p>
+        <p><strong>Желаемая роль:</strong> @Model.LastSubmitted?.PreferableSpec</p>
+    </div>
+}
+
+<style>
+    .form-control {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+</style>
